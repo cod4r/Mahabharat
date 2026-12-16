@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Site Admin — Bhagavad Gita</title>
+  <style>
+    :root { color-scheme: dark; --bg: #100c09; --panel: #1b1510; --gold: #c9a24b; --paper: #efe3c8; --muted: #bcae91; --line: rgba(201,162,75,.28); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--paper); font: 16px/1.5 system-ui, sans-serif; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px max(20px, calc((100vw - 1120px)/2)); border-bottom: 1px solid var(--line); }
+    h1 { margin: 0; color: var(--gold); font: 600 24px Georgia, serif; }
+    main { max-width: 1120px; margin: 28px auto; padding: 0 20px 48px; }
+    .panel, .chapter { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+    .login { max-width: 440px; margin: 10vh auto; }
+    .chapters { display: grid; gap: 18px; }
+    .chapter h2 { margin: 0 0 16px; color: var(--gold); font: 600 21px Georgia, serif; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: grid; gap: 6px; color: var(--muted); font-size: 14px; }
+    label.wide { grid-column: 1 / -1; }
+    input, textarea { width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; background: #0e0b08; color: var(--paper); font: inherit; }
+    textarea { min-height: 80px; resize: vertical; }
+    button, .button-link { display: inline-block; border: 1px solid var(--gold); border-radius: 6px; padding: 9px 16px; background: #362413; color: var(--paper); font: inherit; text-decoration: none; cursor: pointer; }
+    button:hover, .button-link:hover { background: #513719; }
+    button:disabled { opacity: .65; cursor: wait; }
+    .actions { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+    .upload-row { display: flex; gap: 8px; align-items: end; }
+    .upload-row label { flex: 1; }
+    .status { min-height: 1.5em; color: var(--gold); }
+    .muted { color: var(--muted); }
+    [hidden] { display: none !important; }
+    @media (max-width: 640px) { header { align-items: flex-start; } .fields { grid-template-columns: 1fr; } label.wide { grid-column: auto; } .upload-row { align-items: stretch; flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bhagavad Gita · Content Admin</h1>
+    <a class="button-link" href="/">View site</a>
+  </header>
+  <main>
+    <section class="panel login" id="loginPanel">
+      <h2>Admin sign in</h2>
+      <p class="muted">Sign in with an admin account created in your Supabase project.</p>
+      <form id="loginForm">
+        <label>Email
+          <input id="email" type="email" autocomplete="username" required>
+        </label>
+        <label>Password
+          <input id="password" type="password" autocomplete="current-password" required>
+        </label>
+        <div class="actions"><button type="submit">Sign in</button><span class="status" id="loginStatus" role="status"></span></div>
+      </form>
+    </section>
+    <section id="adminPanel" hidden>
+      <div class="actions" style="justify-content:space-between; margin:0 0 18px">
+        <p class="muted">Edit chapter text and assets. Changes appear on the public site as soon as they are saved.</p>
+        <button id="logoutButton" type="button">Sign out</button>
+      </div>
+      <div class="actions" id="initializeRow" hidden>
+        <button id="initializeButton" type="button">Import current 18 chapters</button>
+        <span class="muted">Run this once to copy the page's current chapter text into Supabase.</span>
+      </div>
+      <div class="chapters" id="chapters"></div>
+    </section>
+    <p class="status" id="pageStatus" role="status"></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>
