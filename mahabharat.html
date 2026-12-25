@@ -4,11 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bhagavad Gita — The Eternal Song of Wisdom</title>
+  <meta name="description" content="Eighteen chapters of the Bhagavad Gita, one cinematic scene at a time.">
+  <meta name="theme-color" content="#0c0906">
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+SC:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+SC:wght@500&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
   
   <!-- CSS Link -->
   <link rel="stylesheet" href="mahabharat.css">
@@ -19,10 +21,34 @@
   <audio id="slideAudio" loop preload="auto"></audio>
 
   <!-- Audio Control Toggle -->
-  <div class="audio-control" id="audioToggle" title="Toggle Sound">
+  <button type="button" class="audio-control" id="audioToggle" title="Toggle Sound" aria-label="Toggle sound">
     <span class="audio-icon">🔇</span>
     <span class="audio-text">ENABLE AUDIO</span>
+  </button>
+  <div class="tools">
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="chapterMenu">☰ <span>Chapters</span></button>
+    <button id="askBtn" type="button">✦ <span>Ask Krishna</span></button>
   </div>
+
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+  <aside class="chapter-menu" id="chapterMenu" aria-label="All chapters">
+    <div class="menu-head"><h2>Chapters</h2><button id="menuClose" type="button" aria-label="Close chapters">✕</button></div>
+    <ol id="menuList"></ol>
+  </aside>
+
+  <dialog id="askDialog" aria-labelledby="askTitle">
+    <form method="dialog" class="ask-head"><h2 id="askTitle">Ask Krishna</h2><button aria-label="Close">✕</button></form>
+    <p class="ask-lead">How are you feeling right now? Pick a mood or write it in one line, and we'll point you to the right shloka.</p>
+    <div class="chips" id="askChips"></div>
+    <form id="askForm" class="ask-form">
+      <input id="askInput" type="text" maxlength="120" placeholder="e.g. I'm scared about my exam result" aria-label="How are you feeling">
+      <button type="submit">Find shloka</button>
+    </form>
+    <div id="askResult" aria-live="polite"></div>
+    <p class="ask-foot">This is a guide to the text, not a counsellor. If things feel heavy, please talk to someone you trust.</p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Chakra Progress Dial -->
   <nav class="chakra-nav" aria-label="Scene navigation">
@@ -47,7 +73,7 @@
   </nav>
 
   <!-- FIRST SLIDE / INTRO -->
-  <section class="intro" data-audio="assets\audio\song 2 samay.mp3">
+  <section class="intro" data-audio="assets/audio/song 2 samay.mp3">
     <div class="hero-wheel-container">
       <svg viewBox="0 0 200 200" class="hero-wheel-svg">
         <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(201, 162, 75, 0.25)" stroke-width="6"/>
@@ -65,9 +91,10 @@
       </svg>
     </div>
 
-    <div class="intro-eyebrow">Srimad Bhagavad Gita · The Cosmic Wisdom</div>
-    <h1>MAHABHARAT</h1>
+    <div class="intro-eyebrow">From the Mahabharata · The Cosmic Wisdom</div>
+    <h1>BHAGAVAD GITA</h1>
     <p class="intro-sub">Eighteen chapters of divine dialogue between Lord Krishna and Arjuna on the sacred field of Kurukshetra.</p>
+    <div class="daily" id="daily"></div>
     <div class="intro-line"></div>
   </section>
 
@@ -75,8 +102,10 @@
   <div id="scenes">
     
     <!-- Slide 1 -->
-    <section class="scene" data-title="Kurukshetra & Despair" data-roman="I" data-audio="assets/audio/song-1.mp3">
-      <div class="scene-bg" style="background-image:url('assets/images/slide 1.png')"></div>
+    <section class="scene" data-title="Kurukshetra & Despair" data-roman="I" data-chapter-number="1" data-audio="assets/audio/song-1.mp3">
+      <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 1.png')">
+        <img class="scene-image slide-image-right" src="assets/images/slide 1.png" alt="Chapter I: Kurukshetra & Despair">
+      </div>
       <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter I · Arjuna Vishada Yoga</div>
@@ -84,7 +113,7 @@
         <p class="scene-sub">Both armies stand face-to-face. Seeing his elders and relatives ready to fight, Arjuna is overwhelmed by grief and drops his bow.</p>
         
         <div class="gita-shloka-box">
-          <div class="shloka-text"><br>धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः|<br>मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय॥"</div>
+          <div class="shloka-text" lang="sa">धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः|<br>मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय॥</div>
           <div class="shloka-trans"><strong>Translation (1.1):</strong> Dhritarashtra said: O Sanjaya, after assembling in the place of pilgrimage at Kurukshetra, desiring to fight, what did my sons and the sons of Pandu do?</div>
         </div>
       </div>
@@ -92,15 +121,17 @@
     </section>
 
     <!-- Slide 2 -->
-    <section class="scene" data-title="Imperishable Soul" data-roman="II" data-audio="assets/audio/song-1.mp3">
-      <div class="scene-bg" style="background-image:url('assets/images/slide 2.png')"></div>
+    <section class="scene" data-title="Imperishable Soul" data-roman="II" data-chapter-number="2" data-audio="assets/audio/song-1.mp3">
+      <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 2.png')">
+        <img class="scene-image slide-image-right" src="assets/images/slide 2.png" alt="Chapter II: Imperishable Soul">
+      </div>
       <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter II · Sankhya Yoga</div>
         <h2 class="scene-title">The Imperishable Soul</h2>
         <p class="scene-sub">Krishna imparts knowledge of the soul, explaining that while the physical body is temporary, the soul is eternal, unborn, and indestructible.</p>
-        <div class="gita-shloka-box"><br>
-          <div class="shloka-text">" न जायते म्रियते वा कदाचिन् नयं भूत्वा भविता वा न भूयः|<br>अजो नित्यः शाश्वतोऽयं पुराणो न हन्यते हन्यमाने शरीरे॥ "</div>
+        <div class="gita-shloka-box">
+          <div class="shloka-text" lang="sa">न जायते म्रियते वा कदाचिन् नायं भूत्वा भविता वा न भूयः|<br>अजो नित्यः शाश्वतोऽयं पुराणो न हन्यते हन्यमाने शरीरे॥</div>
           <div class="shloka-trans"><strong>Translation (2.20):</strong> For the soul there is neither birth nor death at any time. He is unborn, eternal, ever-existing, and primeval. He is not slain when the body is slain.</div>
         </div>
       </div>
@@ -108,15 +139,17 @@
     </section>
 
     <!-- Slide 3 -->
-    <section class="scene" data-title="Nishkama Karma" data-roman="III" data-audio="assets/audio/song-1.mp3">
-      <div class="scene-bg" style="background-image:url('assets/images/slide 3.png')"></div>
+    <section class="scene" data-title="Nishkama Karma" data-roman="III" data-chapter-number="3" data-audio="assets/audio/song-1.mp3">
+      <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 3.png')">
+        <img loading="lazy" decoding="async" class="scene-image slide-image-right" src="assets/images/slide 3.png" alt="Chapter III: Nishkama Karma">
+      </div>
       <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter III · Karma Yoga</div>
         <h2 class="scene-title">Science of Action</h2>
         <p class="scene-sub">Arjuna fears the consequences of war. Krishna teaches him to perform his duty without attachment to the results or rewards of action.</p>
-        <div class="gita-shloka-box"><br>
-          <div class="shloka-text">"तस्मादसक्तः सततं कार्यं कर्म समाचर |<br>असक्तो ह्याचरन्कर्म परमाप्नोति पूरुषः ||"</div>
+        <div class="gita-shloka-box">
+          <div class="shloka-text" lang="sa">तस्मादसक्तः सततं कार्यं कर्म समाचर |<br>असक्तो ह्याचरन्कर्म परमाप्नोति पूरुषः ||</div>
           <div class="shloka-trans"><strong>Translation (3.19):</strong> Therefore, without being attached to the fruits of activities, one should act as a matter of duty, for by working without attachment one attains the Supreme.</div>
         </div>
       </div>
@@ -124,15 +157,17 @@
     </section>
 
     <!-- Slide 4 -->
-    <section class="scene" data-title="Re-establishing Dharma" data-roman="IV" data-audio="assets/audio/song-1.mp3">
-      <div class="scene-bg" style="background-image:url('assets/images/slide 4.png')"></div>
+    <section class="scene" data-title="Re-establishing Dharma" data-roman="IV" data-chapter-number="4" data-audio="assets/audio/song-1.mp3">
+      <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 4.png')">
+        <img loading="lazy" decoding="async" class="scene-image slide-image-right" src="assets/images/slide 4.png" alt="Chapter IV: Re-establishing Dharma">
+      </div>
       <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter IV · Jnana Karma Sannyasa Yoga</div>
         <h2 class="scene-title">Transcendental Wisdom</h2>
         <p class="scene-sub">Krishna reveals His divine incarnations throughout the ages and explains that He descends whenever righteousness wanes.</p>
-        <div class="gita-shloka-box"><br>
-          <div class="shloka-text">"यदा यदा हि धर्मस्य ग्लानिर्भवति भारत |<br>अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ||"</div>
+        <div class="gita-shloka-box">
+          <div class="shloka-text" lang="sa">यदा यदा हि धर्मस्य ग्लानिर्भवति भारत |<br>अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ||</div>
           <div class="shloka-trans"><strong>Translation (4.7):</strong> Whenever and wherever there is a decline in religious practice, O descendant of Bharata, and a predominant rise of irreligion—at that time I descend Myself.</div>
         </div>
       </div>
@@ -140,15 +175,17 @@
     </section>
 
     <!-- Slide 5 -->
-    <section class="scene" data-title="Renunciation of Action" data-roman="V" data-audio="assets/audio/song-1.mp3">
-      <div class="scene-bg" style="background-image:url('assets/images/slide 5.png')"></div>
+    <section class="scene" data-title="Renunciation of Action" data-roman="V" data-chapter-number="5" data-audio="assets/audio/song-1.mp3">
+      <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 5.png')">
+        <img loading="lazy" decoding="async" class="scene-image slide-image-right" src="assets/images/slide 5.png" alt="Chapter V: Renunciation of Action">
+      </div>
       <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter V · Karma Sannyasa Yoga</div>
         <h2 class="scene-title">Renunciation of Action</h2>
         <p class="scene-sub">The confusion between action and renunciation is resolved. A wise person performs duties in the world while remaining unattached.</p>
-        <div class="gita-shloka-box"><br>
-          <div class="shloka-text">"विद्याविनयसम्पन्ने ब्राह्मणे गवि हस्तिनि |<br>शुनि चैव श्वपाके च पण्डिताः समदर्शिनः ||"</div>
+        <div class="gita-shloka-box">
+          <div class="shloka-text" lang="sa">विद्याविनयसम्पन्ने ब्राह्मणे गवि हस्तिनि |<br>शुनि चैव श्वपाके च पण्डिताः समदर्शिनः ||</div>
           <div class="shloka-trans"><strong>Translation (5.18):</strong> The humble sages, by virtue of true knowledge, see with equal vision a learned brahmana, a cow, an elephant, a dog, and a dog-eater.</div>
         </div>
       </div>
@@ -156,15 +193,17 @@
     </section>
 
     <!-- Slide 6 -->
-    <section class="scene" data-title="Controlling Mind" data-roman="VI" data-audio="assets/audio/song-1.mp3">
-      <div class="scene-bg" style="background-image:url('assets/images/slide 6.png')"></div>
+    <section class="scene" data-title="Controlling Mind" data-roman="VI" data-chapter-number="6" data-audio="assets/audio/song-1.mp3">
+      <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 6.png')">
+        <img loading="lazy" decoding="async" class="scene-image slide-image-right" src="assets/images/slide 6.png" alt="Chapter VI: Controlling Mind">
+      </div>
       <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter VI · Dhyana Yoga</div>
         <h2 class="scene-title">Mastery of the Mind</h2>
         <p class="scene-sub">Arjuna states that controlling the mind is harder than controlling the wind. Krishna guides him to master it through practice and detachment.</p>
-        <div class="gita-shloka-box"><br>
-          <div class="shloka-text">"चञ्चलं हि मनः कृष्ण प्रमाथि बलवद्दृढम् |<br>तस्याहं निग्रहं मन्ये वायोर्गुरुव सुदुष्करम् ||"</div>
+        <div class="gita-shloka-box">
+          <div class="shloka-text" lang="sa">चञ्चलं हि मनः कृष्ण प्रमाथि बलवद्दृढम् |<br>तस्याहं निग्रहं मन्ये वायोर्गुरुव सुदुष्करम् ||</div>
           <div class="shloka-trans"><strong>Translation (6.34):</strong> O Krishna, the mind is restless, turbulent, obstinate, and very strong. To subdue it, I think, is more difficult than controlling the wind.</div>
         </div>
       </div>
@@ -172,17 +211,17 @@
     </section>
 
     <!-- Slide 7 -->
-    <section class="scene slide-seven" data-title="Divine Energy" data-roman="VII" data-audio="assets/audio/song-1.mp3">
+    <section class="scene slide-seven" data-title="Divine Energy" data-roman="VII" data-chapter-number="7" data-audio="assets/audio/song-1.mp3">
       <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 7.png')">
-        <img class="scene-image slide-seven-image" src="assets/images/slide 7.png" alt="">
+        <img loading="lazy" decoding="async" class="scene-image slide-seven-image" src="assets/images/slide 7.png" alt="Chapter VII: Divine Energy">
       </div>
       <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter VII · Jnana Vijnana Yoga</div>
         <h2 class="scene-title">The Ultimate Energy</h2>
         <p class="scene-sub">Lord Krishna reveals the secrets of His material and spiritual energies (Prakriti) that sustain the entire cosmic manifestation.</p>
-        <div class="gita-shloka-box"><br>
-          <div class="shloka-text">"मत्तः परतरं नान्यत्किञ्चिदस्ति धनञ्जय |<br>मयि सर्वमिदं प्रोतं सूत्रे मणिगणा इव ||"</div>
+        <div class="gita-shloka-box">
+          <div class="shloka-text" lang="sa">मत्तः परतरं नान्यत्किञ्चिदस्ति धनञ्जय |<br>मयि सर्वमिदं प्रोतं सूत्रे मणिगणा इव ||</div>
           <div class="shloka-trans"><strong>Translation (7.7):</strong> O conqueror of wealth, there is no truth superior to Me. Everything rests upon Me, as pearls are strung on a thread.</div>
         </div>
       </div>
@@ -190,17 +229,17 @@
     </section>
 
     <!-- Slide 8 -->
-    <section class="scene slide-eight" data-title="Attaining the Supreme" data-roman="VIII" data-audio="assets/audio/song-1.mp3">
+    <section class="scene slide-eight" data-title="Attaining the Supreme" data-roman="VIII" data-chapter-number="8" data-audio="assets/audio/song-1.mp3">
       <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 8.png')">
-        <img class="scene-image slide-eight-image" src="assets/images/slide 8.png" alt="">
+        <img loading="lazy" decoding="async" class="scene-image slide-eight-image" src="assets/images/slide 8.png" alt="Chapter VIII: Attaining the Supreme">
       </div>
       <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter VIII · Akshara Brahma Yoga</div>
         <h2 class="scene-title">Attaining the Supreme</h2>
         <p class="scene-sub">The vital importance of contemplating the Divine at the final moment of departure from the physical body.</p>
-        <div class="gita-shloka-box"><br>
-          <div class="shloka-text">"अन्तकाले च मामेव स्मरन्मुक्त्वा कलेवरम् |<br>यः प्रयाति स मद्भावं याति नास्त्यत्र संशयः ||"</div>
+        <div class="gita-shloka-box">
+          <div class="shloka-text" lang="sa">अन्तकाले च मामेव स्मरन्मुक्त्वा कलेवरम् |<br>यः प्रयाति स मद्भावं याति नास्त्यत्र संशयः ||</div>
           <div class="shloka-trans"><strong>Translation (8.5):</strong> And whoever, at the end of his life, quits his body remembering Me alone at once attains My nature. Of this there is no doubt.</div>
         </div>
       </div>
@@ -208,17 +247,17 @@
     </section>
 
     <!-- Slide 9 -->
-    <section class="scene slide-nine" data-title="Pure Devotion" data-roman="IX" data-audio="assets/audio/song-1.mp3">
+    <section class="scene slide-nine" data-title="Pure Devotion" data-roman="IX" data-chapter-number="9" data-audio="assets/audio/song-1.mp3">
       <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 9.jpg')">
-        <img class="scene-image slide-nine-image" src="assets/images/slide 9.jpg" alt="">
+        <img loading="lazy" decoding="async" class="scene-image slide-nine-image" src="assets/images/slide 9.jpg" alt="Chapter IX: Pure Devotion">
       </div>
       <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter IX · Raja Vidya Raja Guhya Yoga</div>
         <h2 class="scene-title">Confidential Knowledge</h2>
-        <p class="scene-sub">Lord Krishna promises that for those who worship Him with unshakeable devotion, He personally preserves what they have and carries what they lack.</p><br>
+        <p class="scene-sub">Lord Krishna promises that for those who worship Him with unshakeable devotion, He personally preserves what they have and carries what they lack.</p>
         <div class="gita-shloka-box">
-          <div class="shloka-text">"अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते |<br>तेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम् ||"</div>
+          <div class="shloka-text" lang="sa">अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते |<br>तेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम् ||</div>
           <div class="shloka-trans"><strong>Translation (9.22):</strong> But those who worship Me with exclusive devotion, meditating on My form—to them I carry what they lack, and I preserve what they have.</div>
         </div>
       </div>
@@ -226,15 +265,17 @@
     </section>
 
     <!-- Slide 10 -->
-    <section class="scene" data-title="Divine Glories" data-roman="X" data-audio="assets/audio/song-1.mp3">
-      <div class="scene-bg" style="background-image:url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200')"></div>
+    <section class="scene" data-title="Divine Glories" data-roman="X" data-chapter-number="10" data-audio="assets/audio/song-1.mp3">
+      <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 10.jpg')">
+        <img loading="lazy" decoding="async" class="scene-image slide-image-right" src="assets/images/slide 10.jpg" alt="Chapter X: Divine Glories">
+      </div>
       <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter X · Vibhuti Yoga</div>
         <h2 class="scene-title">The Divine Glories</h2>
-        <p class="scene-sub">Krishna explains that all opulence, majesty, beauty, and power across the universe originate merely as a spark of His infinite splendor.</p><br>
+        <p class="scene-sub">Krishna explains that all opulence, majesty, beauty, and power across the universe originate merely as a spark of His infinite splendor.</p>
         <div class="gita-shloka-box">
-          <div class="shloka-text">"यद्यद्विभूतिमत्सत्त्वं श्रीमदूर्जितमेव वा |<br>तत्तदेवावगच्छ त्वं मम तेजोऽंशसम्भवम् ||"</div>
+          <div class="shloka-text" lang="sa">यद्यद्विभूतिमत्सत्त्वं श्रीमदूर्जितमेव वा |<br>तत्तदेवावगच्छ त्वं मम तेजोऽंशसम्भवम् ||</div>
           <div class="shloka-trans"><strong>Translation (10.41):</strong> Know that all opulent, beautiful, and glorious creations spring from but a spark of My splendor.</div>
         </div>
       </div>
@@ -242,15 +283,17 @@
     </section>
 
     <!-- Slide 11 -->
-    <section class="scene" data-title="Universal Vision" data-roman="XI" data-audio="assets/audio/song-1.mp3">
-      <div class="scene-bg" style="background-image: linear-gradient(135deg, rgba(20,14,10,0.9), rgba(90,26,28,0.56));"></div>
+    <section class="scene" data-title="Universal Vision" data-roman="XI" data-chapter-number="11" data-audio="assets/audio/song-1.mp3">
+      <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 11.jpg')">
+        <img loading="lazy" decoding="async" class="scene-image slide-image-right" src="assets/images/slide 11.jpg" alt="Chapter XI: Universal Vision">
+      </div>
       <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter XI · Vishwarupa Darsana Yoga</div>
         <h2 class="scene-title">The Universal Vision</h2>
-        <p class="scene-sub">Upon request, Lord Krishna reveals His awe-inspiring Cosmic Form, displaying the universe, all beings, and time itself within Him.</p><br>
+        <p class="scene-sub">Upon request, Lord Krishna reveals His awe-inspiring Cosmic Form, displaying the universe, all beings, and time itself within Him.</p>
         <div class="gita-shloka-box">
-          <div class="shloka-text">"कालोऽस्मि लोकक्षयकृत्प्रवृद्धो लोकान्समाहर्तुमिह प्रवृत्तः|"</div>
+          <div class="shloka-text" lang="sa">कालोऽस्मि लोकक्षयकृत्प्रवृद्धो लोकान्समाहर्तुमिह प्रवृत्तः|</div>
           <div class="shloka-trans"><strong>Translation (11.32):</strong> The Supreme Personality of Godhead said: Time I am, the great destroyer of the worlds, and I have come here to destroy all people.</div>
         </div>
       </div>
@@ -258,15 +301,17 @@
     </section>
 
     <!-- Slide 12 -->
-    <section class="scene" data-title="Loving Devotion" data-roman="XII" data-audio="assets/audio/song-1.mp3">
-      <div class="scene-bg" style="background-image: linear-gradient(135deg, rgba(15,10,7,0.85), rgba(118,80,30,0.5));"></div>
+    <section class="scene" data-title="Loving Devotion" data-roman="XII" data-chapter-number="12" data-audio="assets/audio/song-1.mp3">
+  <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 12.jpg')">
+        <img loading="lazy" decoding="async" class="scene-image slide-image-right" src="assets/images/slide 12.jpg" alt="Chapter XII: Loving Devotion">
+      </div>
       <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter XII · Bhakti Yoga</div>
         <h2 class="scene-title">Loving Devotion</h2>
-        <p class="scene-sub">Arjuna asks whether worshipping the unmanifested or personal form is superior. Krishna declares personal loving devotion as the highest path.</p><br>
+        <p class="scene-sub">Arjuna asks whether worshipping the unmanifested or personal form is superior. Krishna declares personal loving devotion as the highest path.</p>
         <div class="gita-shloka-box">
-          <div class="shloka-text">"तेषामहं समुद्धर्ता मृत्युसंसारसागरात् |<br>भवामि नचिरात्पार्थ मय्यावेशितचेतसाम् ||"</div>
+          <div class="shloka-text" lang="sa">तेषामहं समुद्धर्ता मृत्युसंसारसागरात् |<br>भवामि नचिरात्पार्थ मय्यावेशितचेतसाम् ||</div>
           <div class="shloka-trans"><strong>Translation (12.7):</strong> But those who worship Me, giving up all their activities unto Me... for them I am the swift deliverer from the ocean of birth and death.</div>
         </div>
       </div>
@@ -274,15 +319,17 @@
     </section>
 
     <!-- Slide 13 -->
-    <section class="scene" data-title="Field & Knower" data-roman="XIII" data-audio="assets/audio/song-1.mp3">
-      <div class="scene-bg" style="background-image: linear-gradient(135deg, rgba(20,15,10,0.85), rgba(116,74,26,0.5));"></div>
+    <section class="scene" data-title="Field & Knower" data-roman="XIII" data-chapter-number="13" data-audio="assets/audio/song-1.mp3">
+      <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 13.jpg')">
+        <img loading="lazy" decoding="async" class="scene-image slide-image-right" src="assets/images/slide 13.jpg" alt="Chapter XIII: Field & Knower">
+        </div>
       <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter XIII · Kshetra Kshetrajna Vibhaga Yoga</div>
         <h2 class="scene-title">Nature, Body & Knower</h2>
-        <p class="scene-sub">Understanding the distinction between the physical body ("the field") and the eternal soul/Supersoul within ("the knower of the field").</p><br>
+        <p class="scene-sub">Understanding the distinction between the physical body ("the field") and the eternal soul/Supersoul within ("the knower of the field").</p>
         <div class="gita-shloka-box">
-          <div class="shloka-text">"क्षेत्रज्ञं चापि मां विद्धि सर्वक्षेत्रेषु भारत |<br>क्षेत्रक्षेत्रज्ञयोर्ज्ञानं यत्तज्ज्ञानं मतं मम||"</div>
+          <div class="shloka-text" lang="sa">क्षेत्रज्ञं चापि मां विद्धि सर्वक्षेत्रेषु भारत |<br>क्षेत्रक्षेत्रज्ञयोर्ज्ञानं यत्तज्ज्ञानं मतं मम||</div>
           <div class="shloka-trans"><strong>Translation (13.3):</strong> O scion of Bharata, you should understand that I am also the knower in all bodies, and to understand this body and its knower is called knowledge.</div>
         </div>
       </div>
@@ -290,15 +337,17 @@
     </section>
 
     <!-- Slide 14 -->
-    <section class="scene" data-title="Modes of Nature" data-roman="XIV" data-audio="assets/audio/song-1.mp3">
-      <div class="scene-bg" style="background-image: linear-gradient(135deg, rgba(17,12,8,0.9), rgba(155,80,34,0.5));"></div>
+    <section class="scene" data-title="Modes of Nature" data-roman="XIV" data-chapter-number="14" data-audio="assets/audio/song-1.mp3">
+      <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 14.jpg')">
+        <img loading="lazy" decoding="async" class="scene-image slide-image-right" src="assets/images/slide 14.jpg" alt="Chapter XIV: Modes of Nature">
+        </div>
       <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter XIV · Gunatraya Vibhaga Yoga</div>
         <h2 class="scene-title">Three Modes of Nature</h2>
-        <p class="scene-sub">Explaining how the material world binds the living entity through three subtle qualities: Goodness (Sattva), Passion (Rajas), and Ignorance (Tamas).</p><br>
+        <p class="scene-sub">Explaining how the material world binds the living entity through three subtle qualities: Goodness (Sattva), Passion (Rajas), and Ignorance (Tamas).</p>
         <div class="gita-shloka-box">
-          <div class="shloka-text">"सत्त्वं रजस्तम इति गुणाः प्रकृतिसम्भव |<br>निबध्नन्ति महाबाहो देहे देहिनमव्ययम् ||"</div>
+          <div class="shloka-text" lang="sa">सत्त्वं रजस्तम इति गुणाः प्रकृतिसम्भव |<br>निबध्नन्ति महाबाहो देहे देहिनमव्ययम् ||</div>
           <div class="shloka-trans"><strong>Translation (14.5):</strong> Material nature consists of three modes—goodness, passion, and ignorance. When the living entity comes in contact with nature, he becomes bound by these modes.</div>
         </div>
       </div>
@@ -306,15 +355,17 @@
     </section>
 
     <!-- Slide 15 -->
-    <section class="scene" data-title="Supreme Person" data-roman="XV" data-audio="assets/audio/song-1.mp3">
-      <div class="scene-bg" style="background-image:url('https://images.unsplash.com/photo-1514306191717-452ec28c7814?auto=format&fit=crop&q=80&w=1200')"></div>
-      <div class="scene-veil"></div>
+    <section class="scene" data-title="Supreme Person" data-roman="XV" data-chapter-number="15" data-audio="assets/audio/song-1.mp3">
+      <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 15.jpg')">
+        <img loading="lazy" decoding="async" class="scene-image slide-image-right" src="assets/images/slide 15.jpg" alt="Chapter XV: Supreme Person">
+        </div>
+        <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter XV · Purushottama Yoga</div>
         <h2 class="scene-title">The Supreme Person</h2>
-        <p class="scene-sub">The cosmic realm is compared to an inverted Banyan tree. One who reaches the unmanifest spiritual realm never returns to the material world.</p><br>
+        <p class="scene-sub">The cosmic realm is compared to an inverted Banyan tree. One who reaches the unmanifest spiritual realm never returns to the material world.</p>
         <div class="gita-shloka-box">
-          <div class="shloka-text">"न तद्भासयते सूर्यो न शशाङ्को न पावकः |<br>यद्गत्वा न निवर्तन्ते तद्धाम परमं मम ||"</div>
+          <div class="shloka-text" lang="sa">न तद्भासयते सूर्यो न शशाङ्को न पावकः |<br>यद्गत्वा न निवर्तन्ते तद्धाम परमं मम ||</div>
           <div class="shloka-trans"><strong>Translation (15.6):</strong> That supreme abode of Mine is not illuminated by the sun or moon, nor by fire. Those who reach it never return to this material world.</div>
         </div>
       </div>
@@ -322,15 +373,17 @@
     </section>
 
     <!-- Slide 16 -->
-    <section class="scene" data-title="Divine & Demoniac" data-roman="XVI" data-audio="assets/audio/song-1.mp3">
-      <div class="scene-bg" style="background-image:url('https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&q=80&w=1200')"></div>
-      <div class="scene-veil"></div>
+    <section class="scene" data-title="Divine & Demoniac" data-roman="XVI" data-chapter-number="16" data-audio="assets/audio/song-1.mp3">
+      <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 16.jpg')">
+        <img loading="lazy" decoding="async" class="scene-image slide-image-right" src="assets/images/slide 16.jpg" alt="Chapter XVI: Divine & Demoniac">
+        </div>
+        <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter XVI · Daivasura Sampad Vibhaga Yoga</div>
         <h2 class="scene-title">Divine & Demoniac Natures</h2>
-        <p class="scene-sub">Categorizing human traits into divine virtues (truth, compassion) and demoniac qualities, warning against the three main gateways to degradation.</p><br>
+        <p class="scene-sub">Categorizing human traits into divine virtues (truth, compassion) and demoniac qualities, warning against the three main gateways to degradation.</p>
         <div class="gita-shloka-box">
-          <div class="shloka-text">"त्रिविधं नरकस्येदं द्वारं नाशनमात्मनः |<br>कामः क्रोधस्तथा लोभस्तस्मादेतत्त्रयं त्यजेत् ||"</div>
+          <div class="shloka-text" lang="sa">त्रिविधं नरकस्येदं द्वारं नाशनमात्मनः |<br>कामः क्रोधस्तथा लोभस्तस्मादेतत्त्रयं त्यजेत् ||</div>
           <div class="shloka-trans"><strong>Translation (16.21):</strong> There are three gates leading to hell—lust, anger, and greed. Every sane person should give these up, for they degrade the soul.</div>
         </div>
       </div>
@@ -338,15 +391,17 @@
     </section>
 
     <!-- Slide 17 -->
-    <section class="scene" data-title="Divisions of Faith" data-roman="XVII" data-audio="assets/audio/song-1.mp3">
-      <div class="scene-bg" style="background-image:url('https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&q=80&w=1200')"></div>
-      <div class="scene-veil"></div>
+    <section class="scene" data-title="Divisions of Faith" data-roman="XVII" data-chapter-number="17" data-audio="assets/audio/song-1.mp3">
+      <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 17.png')">
+        <img loading="lazy" decoding="async" class="scene-image slide-image-right" src="assets/images/slide 17.png" alt="Chapter XVII: Divisions of Faith">
+       </div>
+       <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter XVII · Sraddhatraya Vibhaga Yoga</div>
         <h2 class="scene-title">Divisions of Faith</h2>
-        <p class="scene-sub">How faith, food, charity, and austerity are cultivated based on the predominant mode of nature acquired by the individual.</p><br>
+        <p class="scene-sub">How faith, food, charity, and austerity are cultivated based on the predominant mode of nature acquired by the individual.</p>
         <div class="gita-shloka-box">
-          <div class="shloka-text">"सत्त्वानुरूपा सर्वस्य श्रद्धा भवति भारत |<br>श्रद्धामयोऽयं पुरुषो यो यच्छ्रद्धः स एव सः ||"</div>
+          <div class="shloka-text" lang="sa">सत्त्वानुरूपा सर्वस्य श्रद्धा भवति भारत |<br>श्रद्धामयोऽयं पुरुषो यो यच्छ्रद्धः स एव सः ||</div>
           <div class="shloka-trans"><strong>Translation (17.3):</strong> According to one's existence under the modes of nature, one evolves a particular kind of faith. A person is defined by the faith he possesses.</div>
         </div>
       </div>
@@ -354,15 +409,17 @@
     </section>
 
     <!-- Slide 18 -->
-    <section class="scene" data-title="Final Liberation" data-roman="XVIII" data-audio="assets/audio/song-1.mp3">
-      <div class="scene-bg" style="background-image: linear-gradient(135deg, rgba(18,11,8,0.88), rgba(94,27,26,0.5));"></div>
+    <section class="scene" data-title="Final Liberation" data-roman="XVIII" data-chapter-number="18" data-audio="assets/audio/song-1.mp3">
+      <div class="scene-bg fit-image" style="--scene-image:url('assets/images/slide 18.jpg')">
+        <img loading="lazy" decoding="async" class="scene-image slide-image-right" src="assets/images/slide 18.jpg" alt="Chapter XVIII: Final Liberation">
+      </div>
       <div class="scene-veil"></div>
       <div class="scene-content">
         <div class="scene-eyebrow">Chapter XVIII · Moksha Sannyasa Yoga</div>
         <h2 class="scene-title">Final Liberation & Victory</h2>
-        <p class="scene-sub">Arjuna's delusion dissolves completely. He picks up his bow to execute his duty as Sanjaya declares the ultimate victory of righteousness.</p><br>
+        <p class="scene-sub">Arjuna's delusion dissolves completely. He picks up his bow to execute his duty as Sanjaya declares the ultimate victory of righteousness.</p>
         <div class="gita-shloka-box">
-          <div class="shloka-text">"सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज |<br>अहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः ||<br><br>यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः |<br>तत्र श्रीर्विजयो भूतिर्ध्रुवा नीतिर्मतिर्मम ||"</div>
+          <div class="shloka-text" lang="sa">सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज |<br>अहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः ||<br><br>यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः |<br>तत्र श्रीर्विजयो भूतिर्ध्रुवा नीतिर्मतिर्मम ||</div>
           <div class="shloka-trans"><strong>Translation (18.66 & 18.78):</strong> Abandon all varieties of religion and just surrender unto Me. I shall deliver you from all sins... Wherever there is Krishna and Arjuna, there will certainly be opulence, victory, and morality.</div>
         </div>
       </div>
@@ -372,17 +429,19 @@
   </div>
 
   <!-- FINALE -->
-  <section class="finale" data-audio="assets\audio\song 3.mp3">
-    <svg class="finale-mark" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="42" fill="none" stroke="var(--gold)" stroke-width="1.4"/>
-      <g stroke="var(--gold)" stroke-width="1" opacity="0.6">
-        <line x1="50" y1="12" x2="50" y2="22"/><line x1="50" y1="78" x2="50" y2="88"/>
-        <line x1="12" y1="50" x2="22" y2="50"/><line x1="78" y1="50" x2="88" y2="50"/>
-      </g>
-    </svg>
-    <h2>Yatra Dharmas Tatra Jayah</h2>
-    <p>Where there is righteousness, there is victory. The song concludes; the eternal truth remains.</p>
-    <div class="finale-credit">Srimad Bhagavad Gita · Rendered Complete</div>
+  <section class="finale" data-audio="assets/audio/song 3.mp3">
+    <div class="finale-copy">
+      <div class="finale-side finale-left">
+        <h2>Yatra Dharmas</h2>
+        <p>Where there is righteousness, there is victory.</p>
+        <div class="finale-credit">Srimad Bhagavad Gita.</div>
+      </div>
+      <div class="finale-side finale-right">
+        <h2>Tatra Jayah</h2>
+        <p>The song concludes; the eternal truth remains.</p>
+        <div class="finale-credit">Rendered Complete</div>
+      </div>
+    </div>
   </section>
 
   <!-- JS Link -->
